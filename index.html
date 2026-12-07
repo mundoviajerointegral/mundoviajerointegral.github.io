@@ -3,12 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mundo Viajero Integral | Confianza en cada reserva</title>
-    <!-- Google Fonts & Font Awesome -->
+    <title>Videos de Desarrollo Integral | Desarrollo personal y viajes que transforman</title>
+    <meta name="description" content="Contenido de desarrollo personal y viajes que transforman. Recursos y partners recomendados para tu crecimiento integral.">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
     <style>
         * {
             margin: 0;
@@ -16,606 +18,904 @@
             box-sizing: border-box;
         }
 
+        :root {
+            --black: #0a0a0a;
+            --ink: #171717;
+            --gray-900: #2b2b2b;
+            --gray-700: #4a4a4a;
+            --gray-500: #7a7a7a;
+            --gray-300: #d4d4d4;
+            --gray-200: #e6e6e6;
+            --gray-100: #f2f2f2;
+            --white: #ffffff;
+            --shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 25px 45px rgba(0, 0, 0, 0.14);
+            --radius: 20px;
+        }
+
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f0f9ff;
-            color: #1a2e4b;
-            line-height: 1.5;
+            background-color: var(--white);
+            color: var(--ink);
+            line-height: 1.6;
             overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Variables de color - inspiradas en viajes: azul cielo, coral, arena, verde selva */
-        :root {
-            --sky: #0077be;
-            --sky-dark: #005a8c;
-            --coral: #ff7b54;
-            --sand: #f9e3b3;
-            --jungle: #2d6a4f;
-            --deep-blue: #0b2b40;
-            --white: #ffffff;
-            --shadow: 0 15px 30px rgba(0, 50, 80, 0.08);
-            --shadow-hover: 0 25px 40px rgba(0, 70, 120, 0.15);
-            --border-radius-card: 28px;
+        h1, h2, h3, .wordmark, .btn, .eyebrow {
+            font-family: 'Montserrat', sans-serif;
         }
 
-        /* Animaciones */
+        /* ---------- Animaciones ---------- */
         @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-            100% { transform: translateY(0px); }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        @keyframes pulseGlow {
-            0% { box-shadow: 0 0 0 0 rgba(255, 123, 84, 0.4); }
-            70% { box-shadow: 0 0 0 20px rgba(255, 123, 84, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(255, 123, 84, 0); }
-        }
-
-        /* Estructura general */
+        /* ---------- Layout ---------- */
         .container {
-            max-width: 1280px;
+            max-width: 1200px;
             margin: 0 auto;
             padding: 0 24px;
         }
 
-        /* Hero */
+        section {
+            padding: 110px 0;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray-500);
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            color: var(--black);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .section-lead {
+            max-width: 660px;
+            color: var(--gray-700);
+            font-size: 1.1rem;
+        }
+
+        .section-head {
+            margin-bottom: 64px;
+        }
+
+        .divider {
+            width: 64px;
+            height: 4px;
+            background: var(--black);
+            border-radius: 4px;
+            margin: 28px 0;
+        }
+
+        /* ---------- Botones ---------- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            padding: 16px 34px;
+            border-radius: 60px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+        }
+
+        .btn i { transition: transform 0.3s ease; }
+
+        .btn-primary {
+            background: var(--black);
+            color: var(--white);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+        }
+        .btn-primary:hover {
+            background: var(--gray-900);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.32);
+        }
+        .btn-primary:hover i { transform: translateX(6px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--black);
+        }
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+            transform: translateY(-3px);
+        }
+        .btn-outline:hover i { transform: translateX(5px); }
+
+        /* ---------- HERO ---------- */
         .hero {
-            background: linear-gradient(135deg, rgba(11, 43, 64, 0.75) 0%, rgba(0, 119, 190, 0.6) 100%),
-                        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2070&auto=format&fit=crop');
-            background-size: cover;
-            background-position: center 30%;
-            background-repeat: no-repeat;
             min-height: 100vh;
             display: flex;
             align-items: center;
             position: relative;
+            background: var(--black);
+            color: var(--white);
+            overflow: hidden;
             border-bottom-left-radius: 60px;
             border-bottom-right-radius: 60px;
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* fondo: imagen B/N con overlay oscuro */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            filter: grayscale(100%) contrast(1.05) brightness(0.55);
+            z-index: 0;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.75) 100%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            padding-top: 60px;
+            padding-bottom: 60px;
         }
 
         .hero-content {
-            max-width: 800px;
-            padding: 80px 24px;
-            color: white;
+            max-width: 820px;
             animation: fadeUp 1s ease-out;
         }
 
         .hero-badge {
-            display: inline-block;
-            background-color: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(6px);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.4);
             padding: 8px 20px;
             border-radius: 40px;
+            font-size: 0.8rem;
             font-weight: 600;
-            letter-spacing: 0.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 36px;
+        }
+
+        .wordmark {
+            font-size: clamp(2rem, 5.5vw, 3.4rem);
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            text-transform: uppercase;
             margin-bottom: 28px;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            font-size: 0.9rem;
+        }
+        .wordmark span {
+            display: block;
+            font-size: 0.42em;
+            font-weight: 600;
+            letter-spacing: 6px;
+            margin-top: 16px;
+            color: var(--gray-300);
         }
 
         .hero h1 {
-            font-size: clamp(2.7rem, 8vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 20px;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero h1 span {
-            color: var(--sand);
-            display: inline-block;
-        }
-
-        .hero p {
-            font-size: 1.35rem;
-            margin-bottom: 40px;
-            max-width: 600px;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(1.3rem, 2.6vw, 1.7rem);
             font-weight: 400;
-            opacity: 0.95;
+            line-height: 1.5;
+            max-width: 640px;
+            margin-bottom: 40px;
+            color: var(--gray-200);
+        }
+        .hero h1 strong {
+            color: var(--white);
+            font-weight: 600;
         }
 
-        .btn-hero {
-            background-color: var(--coral);
-            color: white;
-            border: none;
-            padding: 18px 42px;
-            font-size: 1.2rem;
-            font-weight: 700;
-            border-radius: 60px;
-            cursor: pointer;
-            display: inline-flex;
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .hero-actions .btn-primary {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+        .hero-actions .btn-primary:hover {
+            background: var(--gray-200);
+            border-color: var(--gray-200);
+        }
+        .hero-actions .btn-outline {
+            color: var(--white);
+            border-color: rgba(255,255,255,0.6);
+        }
+        .hero-actions .btn-outline:hover {
+            background: var(--white);
+            color: var(--black);
+            border-color: var(--white);
+        }
+
+        .hero-social {
+            margin-top: 48px;
+            display: flex;
             align-items: center;
             gap: 14px;
-            box-shadow: 0 10px 25px rgba(255, 123, 84, 0.5);
+            color: var(--gray-300);
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+        .hero-social a {
+            color: var(--white);
+            font-size: 1.3rem;
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             transition: all 0.3s ease;
             text-decoration: none;
-            animation: pulseGlow 3s infinite;
+        }
+        .hero-social a:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-3px);
         }
 
-        .btn-hero i {
-            font-size: 1.3rem;
-            transition: transform 0.3s;
+        /* ---------- ABOUT ---------- */
+        .about {
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 70px;
+            align-items: center;
+        }
+        .about-text p {
+            color: var(--gray-700);
+            margin-bottom: 20px;
+            font-size: 1.06rem;
+        }
+        .about-text p:last-child { margin-bottom: 0; }
+
+        .about-visual {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            aspect-ratio: 4 / 5;
+        }
+        .about-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+            transition: transform 0.6s ease;
+        }
+        .about-visual:hover img { transform: scale(1.04); }
+        .about-visual figcaption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 24px;
+            background: linear-gradient(to top, rgba(0,0,0,0.75), transparent);
+            color: var(--white);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 600;
         }
 
-        .btn-hero:hover {
-            background-color: #ff8e6b;
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 20px 35px rgba(255, 123, 84, 0.7);
+        /* ---------- REFERENTES ---------- */
+        .referents {
+            background: var(--gray-100);
+        }
+        .referents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+        .referent-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--gray-200);
+        }
+        .referent-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+        .referent-img {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        .referent-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.08);
+            transition: transform 0.6s ease;
+        }
+        .referent-card:hover .referent-img img { transform: scale(1.06); }
+        .referent-body {
+            padding: 28px 26px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .referent-quote {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: var(--ink);
+            line-height: 1.5;
+            flex: 1;
+        }
+        .referent-name {
+            margin-top: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--black);
+        }
+        .referent-name small {
+            display: block;
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            color: var(--gray-500);
+            font-size: 0.82rem;
+            margin-top: 4px;
         }
 
-        .btn-hero:hover i {
-            transform: translateX(6px);
+        /* ---------- PARTNERS ---------- */
+        .partners {
+            background: var(--white);
         }
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+        }
+        .partner-card {
+            background: var(--white);
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+            box-shadow: var(--shadow);
+        }
+        .partner-card:hover {
+            transform: translateY(-12px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--black);
+        }
+        .partner-img {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+        .partner-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.05);
+            transition: transform 0.6s ease;
+        }
+        .partner-card:hover .partner-img img { transform: scale(1.06); }
+        .partner-img .tag {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 7px 14px;
+            border-radius: 40px;
+        }
+        .partner-body {
+            padding: 30px 28px 32px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .partner-name {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        .partner-name i {
+            font-size: 1.5rem;
+            width: 52px;
+            height: 52px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gray-100);
+            border-radius: 14px;
+            color: var(--black);
+        }
+        .partner-name h3 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
+        }
+        .partner-desc {
+            color: var(--gray-700);
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+        }
+        .features-list {
+            list-style: none;
+            margin: 0 0 24px;
+            flex: 1;
+        }
+        .features-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.95rem;
+            color: var(--gray-900);
+            padding: 9px 0;
+            border-bottom: 1px dashed var(--gray-200);
+        }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list li i {
+            color: var(--black);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .partner-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--black);
+            color: var(--white);
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            padding: 15px 26px;
+            border-radius: 60px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--black);
+        }
+        .partner-cta:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+        .partner-cta i { transition: transform 0.3s ease; }
+        .partner-cta:hover i { transform: translateX(5px); }
 
-        /* Sección de beneficios */
-        .benefits {
-            padding: 100px 0 70px;
+        .partner-disclaimer {
+            margin-top: 12px;
+            font-size: 0.72rem;
+            color: var(--gray-500);
+            letter-spacing: 0.3px;
             text-align: center;
         }
 
-        .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: var(--deep-blue);
-            position: relative;
-            display: inline-block;
+        /* ---------- SÍGUEME ---------- */
+        .follow {
+            background: var(--black);
+            color: var(--white);
+            text-align: center;
+            border-radius: 60px;
+            margin: 0 24px;
         }
-
-        .section-title::after {
-            content: '';
-            position: absolute;
-            bottom: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 80px;
-            height: 5px;
-            background: linear-gradient(90deg, var(--coral), var(--sky));
-            border-radius: 10px;
-        }
-
-        .section-subtitle {
-            color: #4a5f73;
-            max-width: 650px;
-            margin: 24px auto 50px;
-            font-size: 1.2rem;
-        }
-
-        .benefits-grid {
+        .follow .section-title { color: var(--white); }
+        .follow .section-lead { color: var(--gray-300); margin: 0 auto 40px; }
+        .follow-links {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 30px;
-            margin-top: 40px;
+            gap: 18px;
         }
-
-        .benefit-item {
-            background: var(--white);
-            padding: 32px 24px;
-            border-radius: 32px;
-            flex: 1 1 220px;
-            max-width: 280px;
-            box-shadow: var(--shadow);
-            transition: all 0.4s ease;
-            border: 1px solid rgba(0, 119, 190, 0.08);
-        }
-
-        .benefit-item:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
-            border-color: rgba(0, 119, 190, 0.2);
-        }
-
-        .benefit-icon {
-            font-size: 2.6rem;
-            color: var(--sky);
-            margin-bottom: 22px;
-            background: rgba(0, 119, 190, 0.1);
-            width: 80px;
-            height: 80px;
-            line-height: 80px;
-            text-align: center;
-            border-radius: 50%;
-            display: inline-block;
-            transition: all 0.3s;
-        }
-
-        .benefit-item:hover .benefit-icon {
-            background: var(--sky);
-            color: white;
-            transform: scale(1.05) rotate(5deg);
-        }
-
-        .benefit-item h3 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-            font-weight: 700;
-            color: var(--deep-blue);
-        }
-
-        .benefit-item p {
-            color: #4a5f73;
-            font-size: 0.98rem;
-        }
-
-        /* Proveedores */
-        .providers {
-            padding: 40px 0 110px;
-        }
-
-        .providers-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 40px;
-            margin-top: 50px;
-        }
-
-        .provider-card {
-            background: var(--white);
-            border-radius: var(--border-radius-card);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
-            display: flex;
-            flex-direction: column;
-            opacity: 0;
-            transform: translateY(30px);
-            animation: fadeUp 0.8s forwards;
-            border: 1px solid rgba(0, 119, 190, 0.1);
-        }
-
-        .provider-card:nth-child(1) { animation-delay: 0.1s; }
-        .provider-card:nth-child(2) { animation-delay: 0.3s; }
-        .provider-card:nth-child(3) { animation-delay: 0.5s; }
-
-        .provider-card:hover {
-            transform: translateY(-12px) scale(1.01);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .card-img {
-            height: 220px;
-            background-size: cover;
-            background-position: center;
-            position: relative;
-            transition: transform 0.5s ease;
-        }
-
-        .provider-card:hover .card-img {
-            transform: scale(1.03);
-        }
-
-        .img-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.4), transparent);
-            display: flex;
-            align-items: flex-end;
-            padding: 20px;
-            color: white;
-            font-weight: 700;
-            font-size: 1.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .card-content {
-            padding: 28px;
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .provider-name {
-            display: flex;
+        .follow-links a {
+            display: inline-flex;
             align-items: center;
             gap: 12px;
-            margin-bottom: 18px;
-        }
-
-        .provider-name i {
-            font-size: 1.8rem;
-            color: var(--coral);
-            background: rgba(255, 123, 84, 0.1);
-            padding: 12px;
-            border-radius: 18px;
-        }
-
-        .provider-name h3 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: var(--deep-blue);
-        }
-
-        .features-list {
-            list-style: none;
-            margin: 15px 0 28px;
-            flex: 1;
-        }
-
-        .features-list li {
-            padding: 10px 0;
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            font-size: 1.05rem;
-            color: #2a4055;
-            border-bottom: 1px dashed rgba(0, 119, 190, 0.15);
-        }
-
-        .features-list li:last-child {
-            border-bottom: none;
-        }
-
-        .features-list li i {
-            color: var(--jungle);
-            font-size: 1.2rem;
-            width: 24px;
-            text-align: center;
-        }
-
-        .btn-provider {
-            background: var(--sky);
-            color: white;
-            border: none;
-            padding: 16px 28px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            cursor: pointer;
-            transition: all 0.3s ease;
             text-decoration: none;
-            margin-top: 10px;
-            box-shadow: 0 8px 18px rgba(0, 119, 190, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 1px solid rgba(255,255,255,0.35);
+            padding: 14px 26px;
+            border-radius: 60px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .follow-links a i { font-size: 1.2rem; }
+        .follow-links a:hover {
+            background: var(--white);
+            color: var(--black);
+            transform: translateY(-4px);
         }
 
-        .btn-provider i {
-            transition: transform 0.3s;
-        }
-
-        .btn-provider:hover {
-            background: var(--coral);
-            box-shadow: 0 15px 25px rgba(255, 123, 84, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .btn-provider:hover i {
-            transform: translateX(5px);
-        }
-
-        /* Footer */
+        /* ---------- FOOTER ---------- */
         .footer {
-            background: var(--deep-blue);
-            color: #bdd3e6;
+            background: var(--gray-100);
+            color: var(--gray-700);
             text-align: center;
-            padding: 40px 24px;
+            padding: 60px 24px 40px;
+            margin-top: 60px;
             border-top-left-radius: 40px;
             border-top-right-radius: 40px;
-            margin-top: 30px;
         }
-
+        .footer .wordmark-sm {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 18px;
+        }
         .footer p {
-            margin-bottom: 12px;
-            font-size: 0.95rem;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            max-width: 720px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .footer .legal {
+            font-size: 0.78rem;
+            color: var(--gray-500);
+            border: 1px solid var(--gray-300);
+            border-radius: 12px;
+            padding: 16px 22px;
+            margin: 22px auto 0;
+            max-width: 760px;
+            line-height: 1.6;
+        }
+        .footer .legal strong { color: var(--gray-900); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 900px) {
+            section { padding: 80px 0; }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-visual { aspect-ratio: 16 / 10; }
         }
 
-        .footer i {
-            color: var(--coral);
-            margin: 0 4px;
-        }
-
-        /* Responsive */
         @media (max-width: 768px) {
             .hero {
-                min-height: 90vh;
+                min-height: 92vh;
                 border-bottom-left-radius: 40px;
                 border-bottom-right-radius: 40px;
             }
-            .hero-content {
-                padding: 100px 24px;
-            }
-            .btn-hero {
-                width: 100%;
-                justify-content: center;
-            }
-            .benefits {
-                padding: 70px 0 50px;
-            }
-            .section-title {
-                font-size: 2rem;
-            }
-            .providers-grid {
-                gap: 30px;
-            }
+            .hero-actions { flex-direction: column; align-items: stretch; }
+            .hero-actions .btn { justify-content: center; }
+            .follow { border-radius: 40px; margin: 0 12px; }
+            .section-head { margin-bottom: 44px; }
         }
 
         @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 2.3rem;
-            }
-            .hero p {
-                font-size: 1.1rem;
-            }
-            .benefit-item {
-                flex: 1 1 100%;
-                max-width: 100%;
-            }
-        }
-
-        /* Scroll suave */
-        html {
-            scroll-behavior: smooth;
+            .hero-social { flex-wrap: wrap; }
+            .wordmark { letter-spacing: -0.5px; }
+            .partner-body { padding: 24px 20px 26px; }
+            .referent-body { padding: 22px 20px 24px; }
         }
     </style>
 </head>
 <body>
-    <!-- HERO / ABOVE THE FOLD -->
+
+    <!-- ============ HERO ============ -->
     <header class="hero">
         <div class="container">
             <div class="hero-content">
-                <span class="hero-badge"><i class="fas fa-globe-americas" style="margin-right: 8px;"></i> Viaja con confianza</span>
-                <h1>Explora el mundo con <span>Mundo Viajero Integral</span></h1>
-                <p>Los mejores proveedores, un solo lugar. Vuelos, hoteles, coches y experiencias con la seguridad que mereces.</p>
-                <a href="#proveedores" class="btn-hero">
-                    Ver proveedores <i class="fas fa-arrow-right"></i>
-                </a>
+                <span class="hero-badge"><i class="fas fa-compass"></i> Desarrollo personal · Viajes</span>
+
+                <div class="wordmark">
+                    Videos de<br>Desarrollo Integral
+                    <span>Crece por dentro · Explora por fuera</span>
+                </div>
+
+                <h1>El viaje que más transforma no siempre aparece en un mapa. A veces empieza <strong>dentro de ti</strong> y termina en el lugar menos esperado.</h1>
+
+                <div class="hero-actions">
+                    <a href="#partners" class="btn btn-primary">
+                        Explorar recursos <i class="fas fa-arrow-right"></i>
+                    </a>
+                    <a href="#sobre" class="btn btn-outline">
+                        Conoce la cuenta <i class="fas fa-chevron-down"></i>
+                    </a>
+                </div>
+
+                <div class="hero-social">
+                    <span>Sígueme:</span>
+                    <!-- Reemplaza los href con tus perfiles reales -->
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
             </div>
         </div>
     </header>
 
     <main>
-        <!-- BENEFICIOS -->
-        <section class="benefits">
+
+        <!-- ============ SOBRE LA CUENTA ============ -->
+        <section class="about" id="sobre">
             <div class="container">
-                <h2 class="section-title">¿Por qué reservar con nosotros?</h2>
-                <p class="section-subtitle">Confianza, respaldo y la mejor selección de proveedores para tu próximo viaje.</p>
-                <div class="benefits-grid">
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
-                        <h3>Confianza total</h3>
-                        <p>Solo trabajamos con proveedores verificados y con altos estándares de servicio.</p>
+                <div class="about-grid">
+                    <div class="about-text reveal">
+                        <span class="eyebrow">Sobre la cuenta</span>
+                        <h2 class="section-title">Desarrollo integral: la mente que crece y el mundo que se recorre</h2>
+                        <div class="divider"></div>
+                        <p>En <strong>@videosdesarrollointegral</strong> compartimos ideas, hábitos y referentes que ayudan a construir una vida más consciente, enfocada y libre. El desarrollo personal no se limita a leer o escuchar: también se experimenta.</p>
+                        <p>Y viajar es una de las formas más poderosas de hacerlo. Salir de la zona de confort, conocer otras culturas y enfrentar lo desconocido entrena la misma mentalidad que exige el crecimiento personal: curiosidad, adaptación y decisión.</p>
+                        <p>Por eso, además del contenido que publicamos en redes, reunimos aquí una selección de <strong>partners y recursos</strong> que usamos y recomendamos. Algunos son de viaje, otros de aprendizaje; todos apuntan al mismo objetivo: que tu desarrollo sea integral.</p>
                     </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-handshake"></i></div>
-                        <h3>Responsabilidad</h3>
-                        <p>Nuestros proveedores asumen el compromiso de asesorarte antes, durante y después de tu viaje.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-tags"></i></div>
-                        <h3>Mejores precios</h3>
-                        <p>Tarifas competitivas y ofertas exclusivas gracias a nuestras alianzas globales.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-headset"></i></div>
-                        <h3>Soporte 24/7</h3>
-                        <p>Atención telefónica personalizada en español de tu proveedor para resolver cualquier imprevisto.</p>
-                    </div>
+                    <figure class="about-visual reveal">
+                        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?q=80&w=1974&auto=format&fit=crop" alt="Persona contemplando un paisaje durante un viaje">
+                        <figcaption>El viaje como herramienta de crecimiento</figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- PROVEEDORES / TARJETAS -->
-        <section class="providers" id="proveedores">
+        <!-- ============ REFERENTES ============ -->
+        <section class="referents">
             <div class="container">
-                <h2 class="section-title">Nuestros proveedores</h2>
-                <p class="section-subtitle">Tres aliados estratégicos para cubrir todas tus necesidades de viaje.</p>
+                <div class="section-head reveal">
+                    <span class="eyebrow">Referentes</span>
+                    <h2 class="section-title">Voces que inspiran el contenido</h2>
+                    <div class="divider"></div>
+                    <p class="section-lead">Figuras del desarrollo personal, los negocios y la mentalidad que aparecen con frecuencia en nuestros videos. Sus ideas son punto de partida; la acción es tuya.</p>
+                </div>
 
-                <div class="providers-grid">
-                    <!-- Proveedor 1: Boletos aéreos y hoteles -->
-                    <div class="provider-card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop');">
-                            <div class="img-overlay">Vuelos & Hoteles</div>
+                <div class="referents-grid">
+                    <article class="referent-card reveal">
+                        <div class="referent-img">
+                            <img src="https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?q=80&w=1974&auto=format&fit=crop" alt="Retrato en blanco y negro de un referente de negocios">
                         </div>
-                        <div class="card-content">
-                            <div class="provider-name">
+                        <div class="referent-body">
+                            <p class="referent-quote">“La inversión más importante que puedes hacer es en ti mismo”.</p>
+                            <div class="referent-name">Warren Buffett<small>Inversor y referente de mentalidad a largo plazo</small></div>
+                        </div>
+                    </article>
+
+                    <article class="referent-card reveal">
+                        <div class="referent-img">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" alt="Retrato en blanco y negro de un referente de emprendimiento">
+                        </div>
+                        <div class="referent-body">
+                            <p class="referent-quote">“La disciplina es elegir entre lo que quieres ahora y lo que más quieres”.</p>
+                            <div class="referent-name">Dan Lok<small>Emprendedor y mentor de negocios</small></div>
+                        </div>
+                    </article>
+
+                    <article class="referent-card reveal">
+                        <div class="referent-img">
+                            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop" alt="Retrato en blanco y negro de una referente de liderazgo">
+                        </div>
+                        <div class="referent-body">
+                            <p class="referent-quote">“El viaje no es solo mover el cuerpo, es abrir la mente a otras formas de vivir”.</p>
+                            <div class="referent-name">Referente invitado<small>Próximamente en nuestros videos</small></div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PARTNERS / RECURSOS ============ -->
+        <section class="partners" id="partners">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Partners y recursos</span>
+                    <h2 class="section-title">Herramientas que recomendamos</h2>
+                    <div class="divider"></div>
+                    <p class="section-lead">Una selección de aliados para que tu próximo viaje —interior o exterior— sea más simple, seguro y memorable. Cada enlace nos apoya como creadores de contenido.</p>
+                </div>
+
+                <div class="partners-grid">
+
+                    <!-- Partner 1 -->
+                    <article class="partner-card reveal">
+                        <div class="partner-img">
+                            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=2074&auto=format&fit=crop" alt="Avión surcando el cielo en blanco y negro">
+                            <span class="tag">Vuelos & Hoteles</span>
+                        </div>
+                        <div class="partner-body">
+                            <div class="partner-name">
                                 <i class="fas fa-plane-departure"></i>
                                 <h3>Aviasales</h3>
                             </div>
+                            <p class="partner-desc">Para el viajero que decide pasar de la idea a la acción.</p>
                             <ul class="features-list">
-                                <li><i class="fas fa-check-circle"></i> Boletos aéreos a nivel mundial</li>
-                                <li><i class="fas fa-check-circle"></i> Reservaciones de hoteles con cancelación flexible</li>
-                                <li><i class="fas fa-check-circle"></i> Asistencia</li>
+                                <li><i class="fas fa-check"></i> Boletos aéreos a nivel mundial</li>
+                                <li><i class="fas fa-check"></i> Hoteles con cancelación flexible</li>
+                                <li><i class="fas fa-check"></i> Asistencia durante el viaje</li>
                             </ul>
-                            <a href="https://aviasales.tpk.ro/9ZgMDHqY" class="btn-provider" target="_blank" rel="noopener">Reservar ahora <i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://aviasales.tpk.ro/9ZgMDHqY" class="partner-cta" target="_blank" rel="noopener sponsored">
+                                Descubre la herramienta <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <p class="partner-disclaimer">Enlace de afiliado · Sin costo extra para ti</p>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Proveedor 2: Alquiler de vehículos, excursiones, actividades, hoteles, seguro -->
-                    <div class="provider-card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=2074&auto=format&fit=crop');">
-                            <div class="img-overlay">Aventura y Movilidad</div>
+                    <!-- Partner 2 -->
+                    <article class="partner-card reveal">
+                        <div class="partner-img">
+                            <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=2074&auto=format&fit=crop" alt="Paisaje de aventura en blanco y negro">
+                            <span class="tag">Aventura & Movilidad</span>
                         </div>
-                        <div class="card-content">
-                            <div class="provider-name">
+                        <div class="partner-body">
+                            <div class="partner-name">
                                 <i class="fas fa-car-side"></i>
                                 <h3>Klook</h3>
                             </div>
+                            <p class="partner-desc">Para quienes entienden que la experiencia también enseña.</p>
                             <ul class="features-list">
-                                <li><i class="fas fa-check-circle"></i> Alquiler de vehículos (coches, SUVs, motos)</li>
-                                <li><i class="fas fa-check-circle"></i> Excursiones y actividades locales</li>
-                                <li><i class="fas fa-check-circle"></i> Hoteles boutique y resort</li>
-                                <li><i class="fas fa-check-circle"></i> Seguro para viajero</li>
+                                <li><i class="fas fa-check"></i> Alquiler de coches, SUVs y motos</li>
+                                <li><i class="fas fa-check"></i> Excursiones y actividades locales</li>
+                                <li><i class="fas fa-check"></i> Hoteles boutique y resorts</li>
+                                <li><i class="fas fa-check"></i> Seguro para viajero</li>
                             </ul>
-                            <a href="https://klook.tpk.ro/HoVWwe1y" class="btn-provider" target="_blank" rel="noopener">Reservar ahora <i class="fas fa-external-link-alt"></i></a>
+                            <a href="https://klook.tpk.ro/HoVWwe1y" class="partner-cta" target="_blank" rel="noopener sponsored">
+                                Explora el partner <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <p class="partner-disclaimer">Enlace de afiliado · Sin costo extra para ti</p>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Proveedor 3: Vuelos, hoteles, atracciones, alquiler vehículos en USA, Canadá y Europa -->
-                    <div class="provider-card">
-                        <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1500835556837-99ac94a94552?q=80&w=2070&auto=format&fit=crop');">
-                            <div class="img-overlay">USA · Canadá · Europa</div>
+                    <!-- Partner 3 -->
+                    <article class="partner-card reveal">
+                        <div class="partner-img">
+                            <img src="https://images.unsplash.com/photo-1500835556837-99ac94a94552?q=80&w=2070&auto=format&fit=crop" alt="Vista aérea de una ciudad en blanco y negro">
+                            <span class="tag">USA · Canadá · Europa</span>
                         </div>
-                        <div class="card-content">
-                            <div class="provider-name">
+                        <div class="partner-body">
+                            <div class="partner-name">
                                 <i class="fas fa-archway"></i>
                                 <h3>Trip</h3>
                             </div>
+                            <p class="partner-desc">Para el salto de calidad que merece tu próxima aventura.</p>
                             <ul class="features-list">
-                                <li><i class="fas fa-check-circle"></i> Vuelos a EE.UU., Canadá y Europa</li>
-                                <li><i class="fas fa-check-circle"></i> Hoteles céntricos y de lujo</li>
-                                <li><i class="fas fa-check-circle"></i> Atracciones y tours turísticos</li>
-                                <li><i class="fas fa-check-circle"></i> Alquiler de vehículos premium</li>
+                                <li><i class="fas fa-check"></i> Vuelos a EE. UU., Canadá y Europa</li>
+                                <li><i class="fas fa-check"></i> Hoteles céntricos y de lujo</li>
+                                <li><i class="fas fa-check"></i> Atracciones y tours turísticos</li>
+                                <li><i class="fas fa-check"></i> Alquiler de vehículos premium</li>
                             </ul>
-                            <a href="#" class="btn-provider" target="_blank" rel="noopener">Reservar ahora <i class="fas fa-external-link-alt"></i></a>
+                            <a href="#" class="partner-cta" target="_blank" rel="noopener sponsored">
+                                Accede al recurso <i class="fas fa-arrow-right"></i>
+                            </a>
+                            <p class="partner-disclaimer">Enlace de afiliado · Sin costo extra para ti</p>
                         </div>
-                    </div>
+                    </article>
+
                 </div>
             </div>
         </section>
+
+        <!-- ============ SÍGUEME ============ -->
+        <section class="follow reveal">
+            <div class="container">
+                <span class="eyebrow" style="color: var(--gray-300);">Comunidad</span>
+                <h2 class="section-title">Sigue el contenido en redes</h2>
+                <p class="section-lead">Ideas nuevas cada semana sobre desarrollo personal, mentalidad y viajes que transforman. Sígueme y forma parte de la conversación.</p>
+
+                <div class="follow-links">
+                    <!-- Reemplaza los href con tus perfiles reales -->
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i> TikTok</a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i> YouTube</a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
+                </div>
+            </div>
+        </section>
+
     </main>
 
+    <!-- ============ FOOTER ============ -->
     <footer class="footer">
         <div class="container">
-            <p><i class="fas fa-globe"></i> Mundo Viajero Integral — Tu agencia de confianza</p>
-            <p>© 2026 Todos los derechos reservados. Los enlaces de reserva son de afiliados.</p>
-            <p><i class="fas fa-lock"></i> Pago seguro · <i class="fas fa-star"></i> Proveedores verificados</p>
+            <div class="wordmark-sm">Videos de Desarrollo Integral</div>
+            <p>Crece por dentro · Explora por fuera</p>
+            <p>© <span id="year"></span> Videos de Desarrollo Integral. Todos los derechos reservados.</p>
+
+            <div class="legal">
+                <strong>Aviso de afiliados:</strong> algunos enlaces de esta página son enlaces de afiliado. Si realizas una compra o reserva a través de ellos, podemos recibir una comisión sin costo adicional para ti. Solo recomendamos herramientas y partners que consideramos alineados con el contenido de la cuenta. Las opiniones y el contenido editorial son independientes.
+            </div>
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        window.addEventListener('scroll', function() {
-            let scrollY = window.pageYOffset;
-            if (window.innerWidth > 768) {
-                hero.style.backgroundPositionY = `${30 + scrollY * 0.05}%`;
-            }
-        });
-    }
-});
+        document.addEventListener('DOMContentLoaded', function () {
 
-            // Animación de "hero" ya está en css.
-            // Podemos añadir un pequeño efecto parallax en el hero (opcional)
-            const hero = document.querySelector('.hero');
+            /* Año actual en el footer */
+            var yearEl = document.getElementById('year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            /* Parallax sutil en el hero (solo escritorio) */
+            var hero = document.querySelector('.hero');
             if (hero) {
-                window.addEventListener('scroll', function() {
-                    let scrollY = window.pageYOffset;
-                    // Efecto sutil de desplazamiento del fondo (solo si no es móvil)
+                window.addEventListener('scroll', function () {
                     if (window.innerWidth > 768) {
-                        hero.style.backgroundPositionY = `${30 + scrollY * 0.05}%`;
+                        var scrollY = window.pageYOffset;
+                        hero.style.backgroundPositionY = (30 + scrollY * 0.05) + '%';
                     }
-                });
+                }, { passive: true });
             }
 
-            // Añadir año actual al footer si se desea (pero ya está fijo)
+            /* Revelado al hacer scroll (IntersectionObserver) */
+            var reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                var observer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.15 });
+
+                reveals.forEach(function (el, i) {
+                    el.style.transitionDelay = (i % 4) * 0.08 + 's';
+                    observer.observe(el);
+                });
+            } else {
+                reveals.forEach(function (el) { el.classList.add('visible'); });
+            }
+
         });
     </script>
 </body>
